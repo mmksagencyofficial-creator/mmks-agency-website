@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="User Dashboard - MMKS Digital Marketing Agency">
+    <meta name="theme-color" content="#0f2137">
+    
+    <title>Dashboard - MMKS</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy: #0e2f6f;
+            --navy-mid: #1e4db7;
+            --navy-light: #4f7ce8;
+            --blue: #2563eb;
+            --blue-mid: #3b82f6;
+            --blue-light: #93c5fd;
+            --blue-bright: #1d4ed8;
+            --accent: #2563eb;
+            --white: #ffffff;
+            --off-white: #f7fbff;
+            --text-body: #10253f;
+            --text-muted: #4b6f9b;
+            --border: rgba(37, 99, 235, 0.15);
+            --card-bg: #ffffff;
+            --gradient-blue: linear-gradient(135deg, #2563eb, #60a5fa);
+            --gradient-navy: linear-gradient(135deg, #0e2f6f, #1e4db7);
+            --gradient-mixed: linear-gradient(135deg, #0e2f6f 0%, #2563eb 100%);
+            --page-bg: #f4f8ff;
+            --section-alt: #eff6ff;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--page-bg);
+            color: var(--text-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .dashboard-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid rgba(37, 99, 235, 0.18);
+        }
+
+        .header-content h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .header-content p {
+            color: var(--text-muted);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .user-badge {
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--blue);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: #1e40af;
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* CARDS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.1);
+            border: 1px solid rgba(37, 99, 235, 0.12);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(37, 99, 235, 0.18);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--blue);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        /* CONTENT SECTIONS */
+        .content-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.1);
+            border: 1px solid rgba(37, 99, 235, 0.12);
+        }
+
+        .section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--navy);
+        }
+
+        .feature-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 1.5rem;
+            background: rgba(37, 99, 235, 0.05);
+            border-radius: 10px;
+            border: 2px solid rgba(37, 99, 235, 0.12);
+            aspect-ratio: 1 / 1;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.15);
+            border-color: var(--blue);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        .feature-content h3 {
+            color: var(--navy);
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+
+        .feature-content p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .cta-button {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.3);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .dashboard-wrapper {
+                padding: 1rem;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+
+            .header-actions {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-section {
+                padding: 1.5rem;
+            }
+
+            .header-content h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        .welcome-banner {
+            background: var(--gradient-mixed);
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .welcome-banner h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-banner p {
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <div class="header-content">
+            <h1>Welcome back!</h1>
+            <p id="userGreeting"></p>
+        </div>
+        <div class="header-actions">
+            <span class="user-badge">👤 User</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- WELCOME BANNER -->
+    <div class="welcome-banner">
+        <h2>Welcome Back!</h2>
+        <p>Explore our premium digital marketing services and grow your business</p>
+        <button class="cta-button" onclick="window.location.href='services.html'">View Services</button>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-label">Your Account Status</div>
+            <div class="stat-value">Active</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">💼</div>
+            <div class="stat-label">Services Accessed</div>
+            <div class="stat-value" id="servicesCount">5+</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🚀</div>
+            <div class="stat-label">Account Age</div>
+            <div class="stat-value" id="accountAge">New</div>
+        </div>
+    </div>
+
+    <!-- SERVICES SECTION -->
+    <div class="content-section">
+        <h2 class="section-title">📋 Available Services</h2>
+        <ul class="feature-list">
+            <li class="feature-item">
+                <div class="feature-icon"><img src="src/seo optimizer.png" alt="SEO Icon" style="width: 112%; height: 110%;"></div>
+                <div class="feature-content">
+                    <h3>SEO Optimization</h3>
+                    <p>Improve your online visibility with our expert SEO services</p>
+                </div>
+            </li>
+            <li class="feature-item">
+                <div class="feature-icon"><img src="src/marketing.png" alt="Social Media Icon" style="width: 100%; height: 100%;"></div>
+                <div class="feature-content">
+                    <h3>Social Media Marketing</h3>
+                    <p>Grow your social presence and engage with your audience</p>
+                </div>
+            </li>
+            <li class="feature-item">
+                <div class="feature-icon"><img src="src/devloper.png" alt="Website Development Icon" style="width: 105%; height: 100%;"></div>
+                <div class="feature-content">
+                    <h3>Website Development</h3>
+                    <p>Professional websites that convert visitors into customers</p>
+                </div>
+            </li>
+            <li class="feature-item">
+                <div class="feature-icon"><img src="src/chat.png" alt="WhatsApp Icon" style="width: 100%; height: 100%;"></div>
+                <div class="feature-content">
+                    <h3>WhatsApp Marketing</h3>
+                    <p>Direct customer engagement through WhatsApp automation</p>
+                </div>
+            </li>
+            <li class="feature-item">
+                <div class="feature-icon"><img src="src/ai.png" alt="AI Icon" style="width: 100%; height: 100%;"></div>
+                <div class="feature-content">
+                    <h3>AI Marketing Solutions</h3>
+                    <p>Leverage AI to optimize your marketing campaigns</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- PACKAGES SECTION -->
+    <div class="content-section">
+        <h2 class="section-title">📦 Upgrade Your Plan</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Choose a service package that fits your business needs</p>
+        <button class="cta-button" onclick="window.location.href='index.html#packages'">View All Packages</button>
+    </div>
+
+    <!-- SUPPORT SECTION -->
+    <div class="content-section">
+        <h2 class="section-title"><img src="soruces/image.png" alt="Help Icon" style="width: 30px; height: 30px; margin-right: 10px;"> Need Help?</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Our support team is here to help you succeed. Get in touch with us anytime.</p>
+        <button class="cta-button" onclick="window.location.href='index.html#contact'">Contact Support</button>
+    </div>
+</div>
+
+<script>
+    // Check user authentication
+    function checkUserAccess() {
+        const userEmail = localStorage.getItem('userEmail');
+        const isAdmin = localStorage.getItem('isAdmin');
+
+        if (!userEmail) {
+            window.location.href = 'login.html';
+            return;
+        }
+
+        // If admin, redirect to admin dashboard
+        if (isAdmin === 'true') {
+            window.location.href = 'admin-dashboard.html';
+            return;
+        }
+
+        // Display user email
+        document.getElementById('userGreeting').textContent = `Logged in as: ${userEmail}`;
+        
+        // Calculate account age
+        const loginTime = localStorage.getItem('loginTime');
+        if (loginTime) {
+            const now = new Date().getTime();
+            const diff = now - parseInt(loginTime);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('accountAge').textContent = days > 0 ? `${days}d ago` : 'Today';
+        }
+    }
+
+    // Logout
+    function logout() {
+        if (confirm('Are you sure you want to logout?')) {
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('isAdmin');
+            localStorage.removeItem('loginTime');
+            window.location.href = 'login.html';
+        }
+    }
+
+    // Check access on page load
+    window.addEventListener('DOMContentLoaded', checkUserAccess);
+</script>
+
+</body>
+</html>
